@@ -14,10 +14,13 @@ interface StickerPreviewProps {
 
 export const StickerPreview = forwardRef<HTMLCanvasElement, StickerPreviewProps>(
   function StickerPreview({ text, fontSize, color, backgroundColor, textAlign, letterSpacing, lineHeight }, ref) {
-    const canvasRef = ref;
+    const canvasRef = useRef<HTMLCanvasElement>(null);
+
+    // Use forwarded ref if provided, otherwise use internal ref
+    const actualRef = ref || canvasRef;
 
   useEffect(() => {
-    const canvas = canvasRef.current;
+    const canvas = (actualRef as React.RefObject<HTMLCanvasElement>).current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
@@ -116,7 +119,7 @@ export const StickerPreview = forwardRef<HTMLCanvasElement, StickerPreviewProps>
 
   return (
     <canvas
-      ref={canvasRef}
+      ref={actualRef}
       width={512}
       height={512}
       className="w-full max-w-[512px] rounded-lg border shadow-sm"
