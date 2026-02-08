@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, forwardRef } from 'react';
 
 interface StickerPreviewProps {
   text: string;
@@ -12,8 +12,9 @@ interface StickerPreviewProps {
   lineHeight: number;
 }
 
-export function StickerPreview({ text, fontSize, color, backgroundColor, textAlign, letterSpacing, lineHeight }: StickerPreviewProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+export const StickerPreview = forwardRef<HTMLCanvasElement, StickerPreviewProps>(
+  function StickerPreview({ text, fontSize, color, backgroundColor, textAlign, letterSpacing, lineHeight }, ref) {
+    const canvasRef = ref;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -122,3 +123,4 @@ export function StickerPreview({ text, fontSize, color, backgroundColor, textAli
     />
   );
 }
+);

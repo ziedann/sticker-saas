@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -17,6 +17,22 @@ export default function CreatePage() {
   const [textAlign, setTextAlign] = useState<'left' | 'center' | 'right' | 'justify'>('center');
   const [letterSpacing, setLetterSpacing] = useState(0);
   const [lineHeight, setLineHeight] = useState(1.2);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  const handleDownload = () => {
+    if (!canvasRef.current) return;
+
+    try {
+      const link = document.createElement('a');
+      link.href = canvasRef.current.toDataURL('image/png');
+      link.download = `sticker-${Date.now()}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Failed to download sticker:', error);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background p-4">
@@ -144,7 +160,7 @@ export default function CreatePage() {
                 </div>
               </div>
 
-              <Button className="w-full gap-2">
+              <Button className="w-full gap-2" onClick={handleDownload}>
                 <Download className="h-4 w-4" />
                 Download Sticker
               </Button>
@@ -160,6 +176,7 @@ export default function CreatePage() {
               textAlign={textAlign}
               letterSpacing={letterSpacing}
               lineHeight={lineHeight}
+              ref={canvasRef}
             />
           </div>
         </div>
